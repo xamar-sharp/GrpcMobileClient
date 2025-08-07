@@ -1,0 +1,21 @@
+﻿syntax = "proto3";
+option csharp_namespace = "GrpcMobileClient";
+package contract;
+message ClientModel {
+	int32 id = 1;
+    repeated int32 clientData = 2;//int[], а byte[] представляет из себя тип bytes (Бинарная строка=Бинарный массив)
+	bytes content = 3; /* ByteString (бинарная строка) тип из
+	Google.Protobuf */
+}
+message ServerModel {
+	string msg = 1;
+	bool flag = 2;
+}
+service Service1 {
+	rpc UnaryMethod (ClientModel) returns (ServerModel);
+	rpc DuplexMethod (stream ClientModel) returns (stream ServerModel);
+}
+service Service2 {
+	rpc ClientStreaming (stream ClientModel) returns (ServerModel);
+	rpc ServerStreaming (ClientModel) returns (stream ServerModel);
+}
